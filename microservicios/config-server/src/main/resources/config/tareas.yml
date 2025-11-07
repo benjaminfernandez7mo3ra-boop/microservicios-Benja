@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 123
+
+  config:
+    import: configserver:http://localhost:8888
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+#####################################
+  application:
+    name: tareas-service
+
+server:
+  port: 8081
+
